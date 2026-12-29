@@ -6,8 +6,10 @@
 // line starts, one preallocated output buffer, no per-line allocation.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
-const inputDir = "/input";
-const outputDir = "/output";
+// The grader mounts /input and /output; grade-local's process driver
+// hands the same directories over through these variables instead.
+const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
 const name = readdirSync(inputDir).find((entry) => entry.endsWith(".in"));
 if (!name) {
